@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../lib/useAuth';
 import { useSeoMetadata } from '../lib/useSeoMetadata';
 import { trackFunnelEvent } from '../lib/funnelAnalytics';
-import celebrationImage from '../assets/family-celebration-hero-v2.png';
+import CelebrationGallery from '../components/CelebrationGallery';
 import stationeryImage from '../assets/landing-stationery.png';
 import InvitationDemo from '../components/InvitationDemo';
 
@@ -31,31 +31,20 @@ export default function Landing() {
 
   return (
     <main className="landing-page">
-      <section className="landing-hero landing-reveal is-visible">
+      <CelebrationGallery>
         <div className="landing-copy">
-          <p className="landing-eyebrow">ATTENDAA · PLAN, INVITE, CELEBRATE</p>
-          <h1>The easy yes for family milestones.</h1>
-          <p className="landing-lede">Turn the details of your celebration into one beautiful link—easy to share, simple for guests, and organized for you.</p>
+          <p className="landing-eyebrow">Plan, invite, celebrate</p>
+          <h1>The easy yes<br /> for family<br /> <em>milestones.</em></h1>
+          <p className="landing-lede">Create a beautiful invitation, share one link, and track every RSVP in one place.</p>
           <div className="landing-actions">
             <Link className="primary-btn landing-primary" to={startLink} onClick={() => void trackFunnelEvent('landing_cta_clicked', { placement: 'hero' }, user?.id)}>
-              Create a free event
+              Create a free event <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
             </Link>
-            <a className="landing-text-link" href="#how-it-works">See how it works</a>
+            <a className="landing-text-link" href="#how-it-works">How it works</a>
           </div>
           <p className="landing-note">Free to start. No card required.</p>
         </div>
-        <div className="landing-visual">
-          <img src={celebrationImage} alt="A joyful gathering prepared for a celebration" />
-          <span className="landing-spark landing-spark-one" aria-hidden="true">✦</span>
-          <span className="landing-spark landing-spark-two" aria-hidden="true">✦</span>
-          <div className="landing-rsvp-card">
-            <span>Saturday · October 18</span>
-            <strong>Celebrating together</strong>
-            <p>One lovely link for every guest.</p>
-            <b>RSVP</b>
-          </div>
-        </div>
-      </section>
+      </CelebrationGallery>
 
       <InvitationDemo />
       <section className="landing-section landing-reveal" id="how-it-works">
